@@ -13,6 +13,7 @@ The Craft Raven carries a seed of reusable knowledge: agents bring capability; s
 | [agent-ready-repo](skills/agent-ready-repo/SKILL.md) | Set up or tidy a repo's agent system — memory, tasks, handoffs, decisions, stack playbooks, harness pointers — and reconcile recorded state against git. |
 | [second-opinion](skills/second-opinion/SKILL.md) | Get an independent review, track findings across sessions, and verify requested fixes against an identified baseline. |
 | [flight-director](skills/flight-director/SKILL.md) | Shape a direction, make explicit decisions, and guide work as evidence changes while the executor keeps its session. |
+| [write-natural-content](skills/write-natural-content/SKILL.md) | Draft or revise natural-sounding scripts, copy, and prose for the audience, voice, and medium. |
 
 ## Install
 
@@ -97,6 +98,8 @@ After a requested fix:
 > Recheck finding F-01 in the same case against the current change.
 
 > Use flight-director to shape this date-filter idea and hand it to my existing executor.
+
+> Use write-natural-content to rewrite this product announcement in our voice without inventing claims.
 
 Installing the files does not guarantee every agent or model follows the workflow identically.
 
