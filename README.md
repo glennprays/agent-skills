@@ -12,7 +12,7 @@ The Craft Raven carries a seed of reusable knowledge: agents bring capability; s
 | [design-ui-first](skills/design-ui-first/SKILL.md) | Define user needs, research visual references, compare layouts, and choose a direction before implementing a screen. |
 | [agent-ready-repo](skills/agent-ready-repo/SKILL.md) | Set up or tidy a repo's agent system — memory, tasks, handoffs, decisions, stack playbooks, harness pointers — and reconcile recorded state against git. |
 | [second-opinion](skills/second-opinion/SKILL.md) | Get an independent review, track findings across sessions, and verify requested fixes against an identified baseline. |
-| [flight-director](skills/flight-director/SKILL.md) | Shape a direction, make explicit decisions, and guide work as evidence changes while the executor keeps its session. |
+| [flight-director](skills/flight-director/SKILL.md) | Shape a direction, make explicit decisions, and guide work as evidence changes while the executor keeps its session. Reset an accumulated project from its prompt history. |
 | [write-natural-content](skills/write-natural-content/SKILL.md) | Draft or revise natural-sounding scripts, copy, and prose for the audience, voice, and medium. |
 
 ## Install
@@ -98,6 +98,8 @@ After a requested fix:
 > Recheck finding F-01 in the same case against the current change.
 
 > Use flight-director to shape this date-filter idea and hand it to my existing executor.
+
+> Use flight-director to reset this AI-built project from my prompt history and propose what to cut.
 
 > Use write-natural-content to rewrite this product announcement in our voice without inventing claims.
 

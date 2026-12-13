@@ -1,6 +1,6 @@
 ---
 name: flight-director
-description: Shape a direction with the user, hand it to an existing executor, and steer work when evidence changes. Use for clarifying an idea into an executable brief, deciding how to proceed after a blocker or scope change, or reviewing progress against agreed acceptance criteria across agent sessions.
+description: Shape a direction with the user, hand it to an existing executor, and steer work when evidence changes. Use for clarifying an idea into an executable brief, deciding how to proceed after a blocker or scope change, or reviewing progress against agreed acceptance criteria across agent sessions. Use for a project reset when the user wants to recover their real intent from prompt or session history, question the decisions that accumulated, and simplify an AI-built project.
 ---
 
 # Flight Director
@@ -11,11 +11,11 @@ Work in the director session. Help the user decide what to do and why. The execu
 
 Find the existing task by ID, path, or clear match. Read the agreed direction and relevant executor report first. Confirm the current revision and inspect supporting evidence when it could change a decision. If a task is new, explore the problem before publishing direction.
 
-Separate user decisions, observed facts, assumptions, and proposals. Preserve the user's terminology and consequential wording. For example, a default of seven days leaves the maximum range unspecified. Ask only questions whose answers could change the direction. For open-ended work, compare materially different options against the user goal and constraints, recommend one, and identify a condition that would change the recommendation.
+Separate user decisions, observed facts, assumptions, and proposals. Preserve the user's terminology and consequential wording. For example, a default of seven days leaves the maximum range unspecified. Ask only questions whose answers could change the direction. For open-ended work, compare materially different options against the user goal and constraints, recommend one, and identify a condition that would change the recommendation. For a project reset, recovering intent from the project's prompt or session history and simplifying what accumulated, apply [project-reset guidance](references/project-reset.md).
 
 ## Direct at meaningful checkpoints
 
-Review when the user requests a decision, a new fact threatens an assumption, a blocker persists without a clear next check, a material requirement changes, or the executor reports readiness. Let the executor continue routine debugging and in-scope work.
+Review when the user requests a decision, a new fact threatens an assumption, a blocker persists without a clear next check, a material requirement changes, or the executor reports readiness, or the user asks for a project reset. Let the executor continue routine debugging and in-scope work.
 
 | Decision | Use it when | Give the executor |
 |---|---|---|
