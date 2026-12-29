@@ -9,7 +9,7 @@ The Craft Raven carries a seed of reusable knowledge: agents bring capability; s
 
 | Skill | When to use it |
 |---|---|
-| [design-ui-first](skills/design-ui-first/SKILL.md) | Define user needs, research visual references, compare layouts, and choose a direction before implementing a screen. |
+| [design-ui-first](skills/design-ui-first/SKILL.md) | Define UI requirements (business flows, shown data, input fields, states, and visual-token consistency), compare layouts, or audit existing UI for UX gaps and AI slop before handing off to design or coding skills. |
 | [agent-ready-repo](skills/agent-ready-repo/SKILL.md) | Set up or tidy a repo's agent system — memory, tasks, handoffs, decisions, stack playbooks, harness pointers — and reconcile recorded state against git. |
 | [second-opinion](skills/second-opinion/SKILL.md) | Get an independent review, track findings across sessions, and verify requested fixes against an identified baseline. |
 | [flight-director](skills/flight-director/SKILL.md) | Shape a direction, make explicit decisions, and guide work as evidence changes while the executor keeps its session. Reset an accumulated project from its prompt history. |
@@ -90,6 +90,10 @@ This installs to the user root, `~/.claude/skills/` for Claude Code (configured 
 Restart or reopen the chosen agent in the consumer project, then try:
 
 > Use design-ui-first to explore two request inspector layouts. Show me the options before implementation.
+
+> Use design-ui-first to specify the business flow, input fields, UI states, and color/token lock for our invoice autopay flow, then prepare a handoff for tactile-design.
+
+> Use design-ui-first to audit our checkout screen for missing UI states, undocumented assumptions, design-system drift, and AI slop without editing code.
 
 > Use second-opinion to investigate this from the evidence independently.
 

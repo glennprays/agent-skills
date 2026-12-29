@@ -1,59 +1,65 @@
 ---
 name: design-ui-first
-description: Design a UI before implementation. Use for new screens, redesigns, visual reference research, and layout comparisons. Produce a brief, annotated references, option previews, and a recommendation grounded in the user's task.
+description: Defines UI requirements, compares layout options, or audits existing screens before and alongside UI design or implementation. Use to lock business flows, shown data, input fields, UI states, and design-system/color consistency, prevent AI assumptions and UI slop, and hand off a clear UI contract to design or coding skills.
 ---
 
 # Design UI First
 
-Use the user's language. Match the depth of exploration to the size of the change. Ground visual decisions in observable needs. Who opens this screen? What should they notice first? What should be easy to do? How much content will they typically see? Use whitespace to group related information, support reading, or establish focus.
+This is a pre-design specification and audit skill, not a visual house style. It locks requirements, states, and existing visual-system constraints so companion UI skills (`tactile-design`, `unslop`, `impeccable`) or a coding agent can execute without guessing or introducing slop.
 
-## 1. Understand the task
+Use the user's language. Match the depth to the size of the change.
 
-Read the brief and inspect the current flow, screenshots, sample data, brand assets, components, and project design conventions. For a redesign, identify what already works. Record the screens in scope, primary user, device, goal, and implementation constraints. Ask questions when the answers would materially change the direction. Label assumptions you can test with a sketch.
+## 1. Choose the mode
 
-Write a short brief with one scenario and an observable outcome. For a request inspector, a developer should be able to find a failed callback, read the failure reason, and retry delivery from that request.
+| Mode | Use when | What you do |
+|---|---|---|
+| **Specify** (default) | New screen, feature, or redesign with a settled direction | Inspect code, tokens, and flows; run a tight discovery interview (2–3 grouped questions per round, max 2 rounds; assert inferable facts instead of asking); output a confirmed **Split-Concern UI Contract** + downstream handoff cue |
+| **Explore** | Layout, information hierarchy, or interaction model is open | Run core `Specify` grounding first; research 2–4 real shipped-product references (or user screenshots); compare 2–3 lightweight layout/breadboard options using the same realistic dataset; recommend one and stop for user selection |
+| **Audit** | Existing screens, code, live URLs, or screenshots | Inspect against three ordered layers — (1) functional/UX completeness (flows, fields, states, unbacked assumptions), (2) design-system & color consistency (token drift, component reuse), (3) visual/copy/motion AI-slop tells — and output a prioritized redline report without editing UI code unless asked |
 
-## 2. Establish content priorities
+## 2. Collaboration & write-safety
 
-Map how the user enters the screen, makes a decision, and recognizes the result. Decide what must be visible immediately, what supports the decision, and what can appear on demand. Assemble representative content, including long labels and a realistic number of items. For a landing page, identify the promise, supporting evidence, and action. For a work screen, identify the objects, task frequency, states, and available actions.
+- Stop at the confirmed UI Contract, option comparison, or audit report by default. Do not write UI implementation code unless the user explicitly delegates implementation in the same turn.
+- When composing with a visual-craft skill, that skill owns aesthetic craft while obeying this contract's locked behavior and tokens.
+- **Adaptive persistence:** return specs and audits in chat by default. Naming a file path does not authorize a write. Write or update durable files (a feature UI spec doc or `DESIGN.md`) only when explicitly asked or for multi-screen/cross-session handoff.
 
-Produce a content outline and one sample dataset to use across all options.
+## 3. Inspect before asking
 
-## 3. Research references
+- Read existing routes, components, CSS/theme/Tailwind tokens, `DESIGN.md`, sibling screens, screenshots, sample data, and product copy before asking the user anything.
+- Separate **observed facts**, **user decisions**, **labeled testable assumptions**, and **open questions**. Never invent backend capabilities, metrics, testimonials, or unverified claims.
 
-Search by task and screen type, such as “webhook delivery log retry detail” or “mobile genealogy person search.” Start with shipped products, product documentation with screenshots, or screen collections such as [Mobbin](https://mobbin.com/). For landing page composition, try [Landbook](https://land-book.com/). When the product lacks a visual identity, explore an adjacent domain, such as a family archive index for a genealogy app.
+## 4. Core standards (fixed order)
 
-Open the relevant screen or image. Select roughly two to four references that solve different problems. For each, provide a direct link when possible, describe what you observed, identify a decision worth adapting, and explain where it might fall short. When access is limited, report what you could inspect. Use user-supplied screenshots when available.
+1. **Business flow & domain objects first.** Lock user role, entry trigger, goal, preconditions, permissions, and exit outcome. Map domain objects, attributes, relationships, and actions (OOUX) and connect places, affordances, and transitions (Shape Up breadboarding) before choosing visual widgets. Load [requirements and business-flow guide](references/requirements-and-flows.md) in `Specify` and `Explore` modes.
+2. **Shown data, input fields, and all 5 UI states.** Rank content into *immediate*, *supporting*, and *on-demand* tiers with realistic min/typical/max data ranges (no `Lorem ipsum` or fake `123,456` figures). For every input field, specify control type, required/conditional rules, format/limits, default, validation timing, error copy/placement, and value preservation on failure. Cover all 5 UI states (**Ideal, Empty, Loading, Partial, Error**) plus state transitions, responsive breakpoints, and keyboard/contrast accessibility.
+3. **Visual & color consistency lock (no house style).** Lock the repository's existing semantic tokens, color roles, typography scale, spacing scale, icon set, and reusable components first, pointing to the authoritative repo token files or `DESIGN.md` rather than duplicating raw hex codes per screen. Only when no real visual identity exists, draft a 5-line **Product Direction** (`Product / Character / World / Moments / Signature`, adapted from `heydamir/unslop`, CC BY 4.0) without imposing fixed colors, fonts, or radii.
+4. **Explicit "Do Not Invent" boundaries & anti-slop guardrails.** Name untouched surfaces, forbidden fabrications (fake metrics/proof, extra widgets/cards/badges, unapproved colors/gradients/glows), and check both options and existing UI against [the UI anti-slop & audit catalog](references/anti-slop-audit.md).
 
-## 4. Compare design options
+## 5. Deliver the split-concern output
 
-Create two lightweight sketches or wireframes of the same screen using the same content. Add a third when it introduces a meaningful trade-off. Vary the composition, focal point, or interaction model. For example, a split list and detail view lets a developer move quickly between requests. A transaction timeline makes retry order clearer but takes longer to compare across transactions.
+Summarize the two layers plus the handoff cue. Templates, sizing rules, and a worked example live in the [output templates and handoff guide](references/output-contract.md).
 
-For each option, show the initial view, reading order, primary action, mobile behavior, one distinctive visual choice, and its consequences. Present visual previews side by side when supported. Recommend one direction based on the brief. When the user asks to explore or choose, stop after presenting the options. When the user delegates the decision and requests implementation, continue with the recommended direction.
+- **Layer 1 — Feature/Screen UI Spec:** scenario & roles, breadboard flow & business rules, objects & shown-data priority with realistic dataset, input fields & validation table, 5 UI states & transitions, layout/option decision, explicit "Do Not Invent" exclusions, and acceptance criteria. Scale depth to change size (compact 5–8 bullets for small settled changes; full spec for forms, multi-step flows, or ambiguous work).
+- **Layer 2 — Visual & Token Consistency Lock:** reference existing repo token files / `DESIGN.md` plus screen-specific color-role/accent budget and component-reuse rules (or the 5-line Product Direction if greenfield).
+- **Downstream Handoff Cue:** a short, self-contained instruction block ready to pass to a companion UI skill or coding agent so it executes without loading `design-ui-first` or guessing requirements.
 
-## 5. Record the selected direction
+## 6. Self-check before handoff
 
-Write a brief implementation specification using project conventions or an existing DESIGN.md. Capture the relevant decisions:
+- Every field has control type, requiredness, validation timing, error copy, and value persistence on failure.
+- Every surface has all 5 UI states with transition paths.
+- Every fact is sourced (code, user, or labeled assumption); no fabricated metrics, testimonials, or features.
+- Every color, type, spacing, and radius resolves to a repo token or an approved Product Direction line.
+- The handoff cue is copyable and self-contained: a reader with only the cue and the contract can act.
 
-- Composition and the first element that should draw attention.
-- Content width, column behavior, information density, and narrow-screen layout.
-- Typography roles, color roles, and when an accent should draw attention.
-- Spacing within label–value pairs, between repeated items, and between sections.
-- A visual detail grounded in the product and where it belongs.
-- Long content, loading, empty and error states, and available recovery actions.
+## Research & reference credits
 
-Give each card, badge, illustration, gradient, and animation a purpose in the content, brand, or interaction. Use copy that helps the user understand or act. Choose visual details independently for each product.
-
-## 6. Implement and inspect the rendered screen
-
-When implementation is in scope, build one representative screen first. Run the primary scenario at relevant desktop and mobile widths. Check the transition width if the column layout changes. Try short, long, empty, and dense content as appropriate. Check keyboard focus, labels, legibility, overflow, and access to the main action as content grows.
-
-When a layout feels unbalanced, point to the specific area. Inspect minimum heights, forced equal-height columns, line length, and the relative spacing within and between groups. Preserve space that clarifies relationships. Fix the issue that most interferes with the task, render again, and compare the result with the first version. Report the checks performed and any remaining validation.
-
-## Further reading
-
-- Common visual defaults and concrete design guidance — [Anthropic](https://claude.com/resources/articles/improving-frontend-design-through-skills).
-- Visual references and real content — [OpenAI](https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4).
-- Scale, hierarchy, and balance — [Nielsen Norman Group](https://www.nngroup.com/articles/principles-visual-design/).
-- Internal tool redesign walkthrough — [Steve Schoger](https://www.youtube.com/watch?v=BMHUKij1yUE).
-- Recording design decisions and reviewing interfaces — [DESIGN.md](https://github.com/google-labs-code/design.md) and [Impeccable](https://github.com/pbakaus/impeccable).
+- [Shape Up — Breadboarding (Ryan Singer)](https://basecamp.com/shapeup/1.3-chapter-04) — places, affordances, and functional connections before 2D layout.
+- [Object-Oriented UX (OOUX / ORCA)](https://ooux.com/) — objects, relationships, calls to action, and attributes before screen design.
+- [The UI Stack (Scott Hurff)](https://www.scotthurff.com/posts/why-your-user-interface-is-awkward-youre-ignoring-the-ui-stack/) — ideal, empty, error, partial, and loading states plus transitions.
+- [unslop by Damir Sokolovsky (@heydamir)](https://github.com/heydamir/unslop) (CC BY 4.0) — 5-line Product Direction (`Product / Character / World / Moments / Signature`) and visual/copy/motion AI-slop redline catalog.
+- [DESIGN.md (Google Labs)](https://github.com/google-labs-code/design.md) — persistent visual tokens paired with design rationale.
+- [Impeccable (Paul Bakaus)](https://github.com/pbakaus/impeccable) — `shape` discovery interview cadence and anti-slop review posture.
+- [NN/g — Design Systems 101](https://www.nngroup.com/articles/design-systems-101/) and [Principles of Visual Design](https://www.nngroup.com/articles/principles-visual-design/) — enforceable design-system standards, hierarchy, scale, and balance.
+- [Figma — LLM Context Design](https://www.figma.com/resource-library/llm-context-design/) — structured token and component context for AI-consistent interfaces.
+- [IIBA — Interface Validation Checklist](https://www.iiba.org/contentassets/a6cb1a7722ee49b6a14132964129bebd/interface-validation-checklist.pdf) — input field formats, defaults, validation rules, error handling, and alternate flows.
+- [Anthropic — Improving Frontend Design Through Skills](https://claude.com/resources/articles/improving-frontend-design-through-skills) and [OpenAI — Designing Delightful Frontends](https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4) — replacing generic AI defaults with real content and deliberate references.
