@@ -94,6 +94,14 @@ npx --yes skills add glennprays/agent-skills --skill design-ui-first -a codex -g
 
 This installs to `~/.agents/skills/design-ui-first/`, which OMP discovers from any project. Verify from any directory with `omp render-system | grep design-ui-first`, then ask OMP to read `skill://design-ui-first` and report the resolved path — it should be `~/.agents/skills/design-ui-first/SKILL.md`. If a stale copy of the same skill exists elsewhere under `~/.agents/skills/`, remove it first: OMP resolves `skill://` names against that directory before project installs.
 
+To install every skill in the catalog globally, omit `--skill`:
+
+~~~sh
+npx --yes skills add glennprays/agent-skills -a codex -g --copy -y
+~~~
+
+Each skill lands in its own directory under `~/.agents/skills/`. `design-ui-first` routes audit requests to `ui-slop-audit`, so install both or the handoff has nothing to load.
+
 Global installs are copies, not links, so edits in this repository do not propagate until you reinstall. After editing a skill, rerun the global install command above (it overwrites the existing copy) and confirm with `diff -rq ~/.agents/skills/design-ui-first skills/design-ui-first`. Foreign user providers remain opt-in via `enabledProviders` ([OMP discovery docs](https://github.com/can1357/oh-my-pi/blob/main/docs/skills.md)).
 
 ### Try it
@@ -135,11 +143,14 @@ npx skills update design-ui-first
 
 Discover new skills with `--list` and install them with `--skill <name>`. Teams using project installations should handle `skills-lock.json` according to their consumer repository's policy.
 
-Global installs do not update through `npx skills update` from a consumer project; rerun the global install command from this repository's root instead:
+Global installs do not update through `npx skills update` from a consumer project; rerun the global install command from this repository's root instead — for one skill, or for all of them:
 
 ~~~sh
 npx --yes skills add "$PWD" --skill design-ui-first -a codex -g --copy -y
+npx --yes skills add "$PWD" -a codex -g --copy -y
 ~~~
+
+Confirm the result with `diff -rq ~/.agents/skills/<name> skills/<name>` for each skill.
 
 ## References
 
