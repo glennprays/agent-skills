@@ -18,6 +18,8 @@ A principle is concrete when it can settle an argument about a specific screen e
 
 Choose the **information shape** that fits the user's mental model before picking widgets: *workbench, timeline, ledger, split list–detail inspector, triage queue, diff view, spatial canvas, progressive sheet*.
 
+- **Surface archetype alignment.** An *operational/work tool* opens directly into the working surface — no marketing hero, no explanatory intro section, no card-wrapped welcome. A *marketing/landing* page earns its hero with a literal product, place, or offer H1; value props live in supporting copy, not in a headline stack.
+
 Resist default templates. Never reach reflexively for a 3-card feature grid, a generic stat-banner dashboard, or a CRUD table when the task is temporal, comparative, or diagnostic:
 
 | Task is… | Reach for… | Not… |
@@ -26,7 +28,9 @@ Resist default templates. Never reach reflexively for a 3-card feature grid, a g
 | Comparative | diff view, side-by-side cohorts, split inspector | single-column cards |
 | Diagnostic / triage | triage queue, ranked ledger with inline evidence | generic dashboard |
 
-**AI/agentic feature rule (Karri Saarinen's workbench principle):** do not default to a floating chat box or a `✨` button. Give AI capabilities structured form inside the domain workbench — a proposed-change panel beside the artifact it edits, with visible context, stated constraints, and human review/approval states.
+**Unframed-by-default container discipline.** Default to full-width bands, hairlines, and plain rows separated by spacing. Use cards **only** for repeated discrete items, modals, or genuinely framed tools. Never nest cards inside cards, and never style entire page sections as floating cards — if everything is a card, nothing is.
+
+**AI/agentic feature rule (Karri Saarinen's workbench principle):** do not default to a floating chat box or a `✨` button. Give AI capabilities structured form inside the domain workbench — a proposed-change panel beside the artifact it edits, with visible context, stated constraints, and human review/approval states. For full AI/agentic state, preview, confidence, and disclosure contracts, load [agentic-surfaces.md](agentic-surfaces.md).
 
 ## 3. Convention vs. Originality Budget
 
@@ -72,6 +76,9 @@ If the answer is mostly no, it is visual novelty — cut it and simplify.
 
 **Subtractive rule (highest empirical leverage):** *"Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining."* Cut eyebrow chips, kickers, redundant subtitles, nested cards, and decorative borders before adding anything.
 
+- **No UI self-narration or triple restatement.** Never add in-app prose explaining what the screen, its controls, or its shortcuts do ("Use the filters below to narrow results"), and never restate the same metric, status, or provenance across multiple elements on one screen.
+- **Media & icon discipline.** Use the repo's icon library only — no hand-coded SVG UI icons, no rounded text pills where a standard icon works, no decorative gradient or bokeh orbs, and no hand-coded SVG hero illustrations when real or provided media, or clean typography, fits.
+
 **Cognitive-load discipline**
 
 - Recognition over recall; chunking; sensible defaults.
@@ -84,6 +91,7 @@ If the answer is mostly no, it is visual novelty — cut it and simplify.
 - A heading sits visually closer to its own content than to the previous section.
 - Tabular figures for any numeric comparison.
 - Hierarchy through spacing and contrast steps rather than weight-800 headings or a palette of competing colors.
+- **Layout stability:** fixed or bounded dimensions for toolbars, buttons, tiles, and metric slots so loading text, hover labels, or dynamic data never shift surrounding elements.
 
 **Behavioral & motion craft**
 

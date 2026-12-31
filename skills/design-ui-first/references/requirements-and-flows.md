@@ -8,8 +8,14 @@ Loaded in `Specify` and `Explore` modes. Work top to bottom; each section feeds 
 2. **Ask 2–3 grouped, high-leverage questions per round. Maximum 2 rounds.** Assert the defaults you can infer ("I'll assume Admin-only, matching `requireRole('admin')` in `routes/billing.ts` — correct me if not") and invite correction.
 3. **Skip straight to the contract** when the brief is already concrete. A settled brief with no gaps gets zero questions.
 
+**Assertable defaults vs. never-decide-silently**
+
+- *Assert and invite correction:* facts observed in code, tokens, or sibling screens (a `requireRole('admin')` guard, the existing accent token, a sibling dialog's radius) and minor reversible defaults (default sort order, empty-search hint, items per page).
+- *Never decide silently — stop and ask, or flag as a blocking open decision, when unresolved:* destructive scope or blast radius, preview-before-apply vs. apply-and-undo, billing/commitment/auto-renewal terms, role/permission enforcement (UI-only vs. backend), real-time vs. manual refresh, pagination vs. infinite scroll, and AI disclosure/consent boundaries.
+
 **Round 1 — purpose and truth**
 
+- **Surface archetype** — declare it up front: *operational/work tool*, *marketing/landing*, *docs/editorial*, *storefront*, or *creative/canvas*. Operational tools open straight into dense, quiet working surfaces — never a marketing hero or card-wrapped explanatory sections.
 - Who uses this (role), and what triggers them to open it (entry point, notification, schedule)?
 - What is the primary job, and what does observable success look like (what changes, what can they do next)?
 - Product-specific truth: what makes this flow *this* product's flow rather than a generic one?
@@ -39,6 +45,7 @@ Rules of thumb:
 - Every noun on screen maps to a row. If a noun has no object, either add the object or remove the noun.
 - Actions are verbs on objects. An action with no object is usually a navigation, not a domain action — label it as such.
 - Permission rules name the enforced check (route guard, API policy, UI-only) so the spec never promises what the backend does not enforce.
+- **Closed action & mode set.** Treat `User actions` plus the declared tabs, filters, modes, and select options as a **closed set**: the implementer must not invent unrequested modes, export buttons, secondary toggles, or analytics/tracking events. If a mode or action is not in this table or the Layer 1 contract, it does not ship.
 
 ## 3. Breadboard the flow (Shape Up)
 
@@ -88,6 +95,8 @@ Rank every element into three tiers before layout:
 
 Prohibited filler: `Lorem ipsum`, `John Doe`, `Jane Smith`, `$123,456`, `Acme Corp`, `foo@bar.com`. If the real data is unknown, label sample values as assumptions and ask in Round 2. Sample values should look like they came from the product's actual database or from the user's own examples.
 
+**Data-source & truth contract.** Tag every shown value with its source: `API / computed`, `user-entered`, `static copy`, or `AI / probabilistic`. Deterministic values — prices, counts, dates, inventory, status, permissions — never come from UI invention or model recall. Sample and demo fixtures are labeled **non-shipping** so they never leak into production copy.
+
 ## 6. Input fields and forms
 
 For every field:
@@ -112,7 +121,7 @@ Every surface specifies all five. If a state cannot occur, say so explicitly ("L
 |---|---|---|
 | **Ideal** | Data present, permissions satisfied | Realistic typical dataset; primary action enabled |
 | **Empty** | First use vs. zero results vs. cleared by user | What the user sees, why it's empty in one sentence, and the next action (or an explicit statement that no action exists) |
-| **Loading** | Initial, refresh, inline submit, background | Skeleton or spinner; which regions are interactive during load; maximum wait before a slow-state message |
+| **Loading** | Initial, refresh, inline submit, background | Skeleton or spinner; which regions are interactive during load; specify **working vs. stuck** — the expected wait threshold, what appears past it, and cancel/retry behavior |
 | **Partial** | Missing prerequisites, paginated or truncated lists, read-only or limited role, offline | What is shown, what is withheld and why, how to load more or regain access |
 | **Error** | Inline field, form submit, API or network failure, permission denied | Plain-language cause, recovery action, preserved input |
 
@@ -125,6 +134,16 @@ clear filters -> empty (zero results) with "Clear search" affordance
 role change   -> partial (read-only) with explanation and upgrade path if applicable
 ```
 
+Never use optimistic success on irreversible or billing writes: the UI shows success only after the system confirms the write.
+
 Also record: responsive breakpoints at which layout changes and what changes; keyboard reachability of every action; visible focus ring; 4.5:1 contrast for actionable text.
 
+**Layout, touch, and accessibility floors**
+
+- **Layout stability:** give spinners, dynamic labels, metric slots, and error regions stable min/max or grid-track sizing so a state change never shifts surrounding elements.
+- **Touch & mobile floors:** 44×44 px touch targets; ≥16 px input font size (prevents mobile focus zoom); dialogs become bottom sheets on phones.
+- **WCAG 2.2 floors:** 4.5:1 text contrast; 3:1 contrast for UI component boundaries; a visible focus ring on every interactive element.
+
 For Explore mode, design tensions, information shapes, parallel divergence, and UX craft checks, load [unique-ux-and-exploration.md](unique-ux-and-exploration.md).
+
+If the surface includes AI generation, suggestions, or agentic actions, also load [agentic-surfaces.md](agentic-surfaces.md).

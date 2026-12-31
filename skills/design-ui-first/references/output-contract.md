@@ -18,6 +18,7 @@ When in doubt, start compact and expand only the sections the user's answers or 
 
 **1. Scenario, Roles & Outcome**
 - User: <role>. Trigger: <how they arrive>. Goal: <job>.
+- Surface archetype: <operational tool | marketing/landing | docs/editorial | storefront | creative/canvas>.
 - Preconditions: <permissions, data, account state required>.
 - Observable done state: <what changes on screen and in data; where the user lands next>.
 - Source: <brief | route guard | user decision | ASSUMPTION: …>.
@@ -39,6 +40,7 @@ Breadboard:
 - Immediate: <elements>
 - Supporting: <elements>
 - On-demand: <elements>
+- Data sources & truth boundary: <map each shown value to API/computed, user-entered, static copy, or AI/probabilistic; mark sample data non-shipping>.
 
 Sample dataset — typical: <values>. Worst case: <long title, large figure, missing optional field, i18n length>. Minimum: <0 / 1 items>.
 
@@ -60,19 +62,25 @@ Submit in flight: <disabled state, label, max wait>. Focus management: <order, f
 
 **6. Layout & Responsive Direction**
 - Structure: <composition>. Reading order: <…>. Primary action: <placement>.
-- Narrow screens (<640 px): <what stacks, hides, or moves>. Breakpoints: <…>.
+- Narrow screens (<640 px): <what stacks, hides, or moves; 44×44 px touch targets, ≥16 px input text, dialogs as sheets>. Breakpoints: <…>.
 - Keyboard & contrast: <focus order, visible ring, 4.5:1 text>.
+- Container, stability & media lock: <unframed bands/rows by default; allowed card uses (no nested cards); stable dimensions across loading/error; icon library + real/provided media or none>.
 - Information shape & originality budget: <domain shape + 1–2 signature choices; conventional controls elsewhere>.
 
 **7. Explicit Boundaries ("Do Not Invent")**
 - Untouched surfaces: <nav, sibling screens, settings pages that must not change>.
 - Banned fabrications: <no new metrics, badges, testimonials, features, or claims beyond those listed>.
+- Closed set (actions, modes, options): <exact allowed buttons, tabs, filters, select options — no unrequested modes, export buttons, or analytics/tracking events>.
+- Copy & chrome bans: <no UI self-narration, no triple restatement of numbers/provenance, no eyebrow chips/kickers, no decorative SVGs/orbs>.
+- Never-decide-silently escalations: <unresolved high-impact forks — preview vs. undo, blast radius, billing/terms, role enforcement — awaiting owner decision>.
 - Open assumptions awaiting confirmation: <ASSUMPTION: … — confirm with <who>>.
 
 **8. Acceptance Criteria**
 - Given <state>, when <action>, then <observable result>.
 - <checkable behavior: every field validates on blur; error text is announced; inputs persist after a failed submit; all 5 states are reachable in Storybook or test>.
 ```
+
+When the surface includes AI or agentic behavior, append the **Agentic Surface Addendum** (§9) from [agentic-surfaces.md](agentic-surfaces.md) to this template.
 
 ## Template 2 — Layer 2: Visual & Token Consistency Lock
 
@@ -90,7 +98,11 @@ Submit in flight: <disabled state, label, max wait>. Focus management: <order, f
 - Ground and surfaces: `--bg`, `--surface`, `--ink` for all chrome and body text.
 - Accent `--accent` is reserved for: the primary action (Confirm), the selected card radio, and the enabled Autopay toggle. Not more than three roles on this screen.
 - Status: `--danger` for destructive and error; `--success` for the enabled state. Never reuse `--accent` for success.
-- Forbidden: raw hex outside the token file, inline gradients, glows, or any color not defined in `tokens.css`.
+- Forbidden: raw hex, raw `px` outside token files, raw hex fallbacks inside `var(--token, #hex)`, inline gradients, glows, or any color not defined in `tokens.css`.
+
+**Icons & media**
+- Icons: reuse the repo's icon library only (`lucide-react`, `@heroicons/react`, or the project's own set) — no hand-coded SVG UI icons.
+- Media: <list provided or real media assets> or `None` — no hand-drawn SVG hero art, no decorative gradient/bokeh orbs. Clean typography is the default when no real media exists.
 
 **Reusable components**
 - Use: `Dialog`, `Button` (variant `primary` / `ghost`), `RadioCard` if present, `Field` + `Input`, `Toast`.
@@ -103,7 +115,11 @@ Submit in flight: <disabled state, label, max wait>. Focus management: <order, f
 - Guardrail: never substitute a borrowed brand template (such as a Linear or Stripe clone) for these product-specific tokens.
 ```
 
-### Variant B — Greenfield product direction (only when no real visual identity exists)
+### Variant B — Greenfield (only when no real visual identity exists)
+
+Two sub-variants. **B1** when a companion visual-craft skill (`tactile-design`, `unslop`, `impeccable`) will produce the exact tokens; **B2** when a coding agent implements directly or the user asks for a durable `DESIGN.md`. Never clone a borrowed brand template in either path.
+
+#### Variant B1 — Handing off to a companion visual-craft skill
 
 ```markdown
 ### Layer 2 — Product Direction (greenfield)
@@ -124,6 +140,54 @@ Adapted from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (@
 - Guardrail: never substitute a borrowed brand template (such as a Linear or Stripe clone) for this Product Direction.
 ```
 
+#### Variant B2 — Handing off directly to a coding agent, or writing a durable `DESIGN.md`
+
+Write a concise, product-authored `DESIGN.md` in the [Google `DESIGN.md` format](https://github.com/google-labs-code/design.md): minimal YAML frontmatter tokens plus brief Markdown rationale. Author it from the Product Direction above and the product's own truth — never by cloning a borrowed brand file (a Linear or Stripe `DESIGN.md` collapses every screen into that brand).
+
+```markdown
+---
+name: <product>
+colors:
+  bg: <hex>
+  surface: <hex>
+  ink: <hex>
+  muted: <hex>
+  accent: <hex>
+  success: <hex>
+  warning: <hex>
+  danger: <hex>
+typography:
+  heading: <family>
+  body: <family>
+rounded: <px>
+spacing: <base px>
+components:
+  button: <radius, weight, accent rule>
+  input: <radius, focus ring rule>
+  card: <when a card is allowed; otherwise "none — bands and rows">
+---
+
+# <product> — Design
+
+## Overview
+<two or three sentences: what the product is, who uses it, and the character the interface should have>
+
+## Colors
+<why this accent, what the neutrals are for, and where success/warning/danger are reserved>
+
+## Typography
+<why these families, the scale intent, tabular figures for numbers>
+
+## Layout
+<unframed bands and rows by default; density; stable dimensions; when a card is allowed>
+
+## Do's and Don'ts
+- Do <product-specific rule>
+- Don't <product-specific ban — no nested cards, no decorative orbs, no borrowed brand template>
+```
+
+If `@google/design.md` is installed, or the user explicitly approves installing it, verify token references and WCAG contrast with `npx @google/design.md lint DESIGN.md` before coding. Never install packages unasked.
+
 ## Template 3 — Downstream Handoff Cues
 
 Copy the relevant cue with the contract. The cue must make sense to a reader who has never loaded `design-ui-first`.
@@ -131,13 +195,13 @@ Copy the relevant cue with the contract. The cue must make sense to a reader who
 **To a companion UI/UX craft skill** (`tactile-design`, `unslop`, `impeccable`):
 
 ```
-Apply your visual craft rules to the attached UI Contract. Layer 1 (Feature/Screen UI Spec) locks the flow, fields, validation, and all 5 UI states — do not add, remove, or reorder them. Layer 2 (Visual & Token Consistency Lock) defines the only colors, type, spacing, and components you may use — do not introduce new tokens, gradients, glows, badges, or claims. Improve hierarchy, rhythm, and polish within those bounds. If a requirement seems wrong, say so before changing it. After implementation, run `ui-slop-audit` on the built screen/URL to verify states, tokens, rendered layout, and slop-free execution.
+Apply your visual craft rules to the attached UI Contract. Layer 1 (Feature/Screen UI Spec) locks the flow, fields, validation, and all 5 UI states — do not add, remove, or reorder them. Its "Closed Set" and "Copy & chrome bans" lines are hard boundaries: no unrequested modes, export buttons, analytics/tracking events, UI self-narration, or nested cards. Layer 2 (Visual & Token Consistency Lock) defines the only colors, type, spacing, and components you may use — do not introduce new tokens, gradients, glows, badges, or claims. Improve hierarchy, rhythm, and polish within those bounds. If a requirement seems wrong, say so before changing it. After implementation, verify the rendered desktop and mobile states yourself, then run `ui-slop-audit` on the built screen/URL to verify states, tokens, rendered layout, and slop-free execution.
 ```
 
 **To a coding / implementation agent (no visual skill):**
 
 ```
-Implement the attached UI Contract exactly. Use only the components and tokens named in Layer 2 (`src/components/ui/*`, `src/styles/tokens.css`); do not add dependencies, colors, or new primitives without asking. Build every field in the Layer 1 table with its validation timing, error copy, and input persistence. Implement all 5 UI states and the listed transitions. Treat the "Do Not Invent" section as a hard boundary. Verify each Acceptance Criterion and report which you ran. After implementation, run `ui-slop-audit` on the built screen/URL to verify states, tokens, rendered layout, and slop-free execution.
+Implement the attached UI Contract exactly. Use only the components and tokens named in Layer 2 (`src/components/ui/*`, `src/styles/tokens.css`); do not add dependencies, colors, or new primitives without asking. Build every field in the Layer 1 table with its validation timing, error copy, and input persistence. Implement all 5 UI states and the listed transitions. Treat "Do Not Invent", the "Closed Set", and the "Copy & chrome bans" as hard boundaries: no unrequested modes, export buttons, analytics/tracking events, UI self-narration, or nested cards. Verify each Acceptance Criterion and report which you ran. After implementation, verify the rendered desktop and mobile states yourself, then run `ui-slop-audit` on the built screen/URL to verify states, tokens, rendered layout, and slop-free execution.
 ```
 
 ## Worked example — Invoice Autopay Setup (compact)
