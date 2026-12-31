@@ -84,7 +84,17 @@ For access across projects on the same machine, add `-g`:
 npx --yes skills add glennprays/agent-skills --skill design-ui-first -a claude-code -g -y
 ~~~
 
-This installs to the user root, `~/.claude/skills/` for Claude Code (configured Claude home overrides apply); each agent has its own user root — see the [supported-agent docs](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). For OMP, prefer the project instructions above: a global `.agents/skills` alone does not guarantee discovery, because foreign user providers are opt-in via `enabledProviders` ([OMP discovery docs](https://github.com/can1357/oh-my-pi/blob/main/docs/skills.md)).
+This installs to the user root, `~/.claude/skills/` for Claude Code (configured Claude home overrides apply); each agent has its own user root — see the [supported-agent docs](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+
+For OMP, install to the shared user-level `.agents/skills/` directory with the `codex` target and `-g`, using `--copy` so the skill is a self-contained directory like the others there:
+
+~~~sh
+npx --yes skills add glennprays/agent-skills --skill design-ui-first -a codex -g --copy -y
+~~~
+
+This installs to `~/.agents/skills/design-ui-first/`, which OMP discovers from any project. Verify from any directory with `omp render-system | grep design-ui-first`, then ask OMP to read `skill://design-ui-first` and report the resolved path — it should be `~/.agents/skills/design-ui-first/SKILL.md`. If a stale copy of the same skill exists elsewhere under `~/.agents/skills/`, remove it first: OMP resolves `skill://` names against that directory before project installs.
+
+Global installs are copies, not links, so edits in this repository do not propagate until you reinstall. After editing a skill, rerun the global install command above (it overwrites the existing copy) and confirm with `diff -rq ~/.agents/skills/design-ui-first skills/design-ui-first`. Foreign user providers remain opt-in via `enabledProviders` ([OMP discovery docs](https://github.com/can1357/oh-my-pi/blob/main/docs/skills.md)).
 
 ### Try it
 
@@ -124,6 +134,12 @@ npx skills update design-ui-first
 ~~~
 
 Discover new skills with `--list` and install them with `--skill <name>`. Teams using project installations should handle `skills-lock.json` according to their consumer repository's policy.
+
+Global installs do not update through `npx skills update` from a consumer project; rerun the global install command from this repository's root instead:
+
+~~~sh
+npx --yes skills add "$PWD" --skill design-ui-first -a codex -g --copy -y
+~~~
 
 ## References
 
