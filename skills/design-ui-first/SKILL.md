@@ -1,27 +1,30 @@
 ---
 name: design-ui-first
-description: Defines UI requirements, compares layout options, or audits existing screens before and alongside UI design or implementation. Use to lock business flows, shown data, input fields, UI states, and design-system/color consistency, prevent AI assumptions and UI slop, and hand off a clear UI contract to design or coding skills.
+description: Defines UI requirements, explores divergent layouts, and shapes distinctive UX before implementation. Use to lock business flows, design tensions, information shape, shown data, input fields, UI states, and product-specific visual-token constraints, then hand off a clear UI contract to design or coding skills. Do not use for auditing existing screens or UI slop; route audit requests to ui-slop-audit.
 ---
 
 # Design UI First
 
-This is a pre-design specification and audit skill, not a visual house style. It locks requirements, states, and existing visual-system constraints so companion UI skills (`tactile-design`, `unslop`, `impeccable`) or a coding agent can execute without guessing or introducing slop.
+This is a pre-design UI specification, exploration, and UX-shaping skill — not a visual house style and not an audit checklist. It locks flows, states, the originality budget, and visual-system constraints so companion UI skills (`tactile-design`, `unslop`, `impeccable`) or coding agents build without guessing or converging on templates.
 
 Use the user's language. Match the depth to the size of the change.
+
+**Audit requests are out of scope.** If the user asks to audit, review, inspect, or redline an existing screen, component, URL, or screenshot — even if they name `design-ui-first` — do not run an audit here. Tell the user in one line that auditing lives in `ui-slop-audit` and you are switching to it, then load `ui-slop-audit` and run the request with it. This skill no longer contains an audit checklist, so do not improvise one.
 
 ## 1. Choose the mode
 
 | Mode | Use when | What you do |
 |---|---|---|
-| **Specify** (default) | New screen, feature, or redesign with a settled direction | Inspect code, tokens, and flows; run a tight discovery interview (2–3 grouped questions per round, max 2 rounds; assert inferable facts instead of asking); output a confirmed **Split-Concern UI Contract** + downstream handoff cue |
-| **Explore** | Layout, information hierarchy, or interaction model is open | Run core `Specify` grounding first; research 2–4 real shipped-product references (or user screenshots); compare 2–3 lightweight layout/breadboard options using the same realistic dataset; recommend one and stop for user selection |
-| **Audit** | Existing screens, code, live URLs, or screenshots | Inspect against three ordered layers — (1) functional/UX completeness (flows, fields, states, unbacked assumptions), (2) design-system & color consistency (token drift, component reuse), (3) visual/copy/motion AI-slop tells — and output a prioritized redline report without editing UI code unless asked |
+| **Specify** (default) | New screen, feature, or redesign with a settled direction | Inspect code, tokens, and flows; run a tight discovery interview (2–3 grouped questions per round, max 2 rounds; assert inferable defaults); output a confirmed **Split-Concern UI Contract** + handoff cue. Load `references/requirements-and-flows.md` and `references/output-contract.md` (plus `references/unique-ux-and-exploration.md` for novel UX or greenfield direction). |
+| **Explore** | Layout, information shape, or interaction model is open | Run `Specify` grounding first; surface design tensions, trade-off principles, and the domain information shape; research 2–4 shipped references; compare 2–3 structurally divergent options sketched without a UI kit on the same realistic dataset; pass the 5-question distinctiveness gut-check; recommend one and stop for user selection. Load `references/requirements-and-flows.md`, `references/unique-ux-and-exploration.md`, and `references/output-contract.md`. |
+
+If neither mode fits because the request is an audit of existing UI, stop and use `ui-slop-audit` as instructed above.
 
 ## 2. Collaboration & write-safety
 
-- Stop at the confirmed UI Contract, option comparison, or audit report by default. Do not write UI implementation code unless the user explicitly delegates implementation in the same turn.
+- Stop at the confirmed UI Contract or option comparison by default. Do not write UI implementation code unless the user explicitly delegates implementation in the same turn.
 - When composing with a visual-craft skill, that skill owns aesthetic craft while obeying this contract's locked behavior and tokens.
-- **Adaptive persistence:** return specs and audits in chat by default. Naming a file path does not authorize a write. Write or update durable files (a feature UI spec doc or `DESIGN.md`) only when explicitly asked or for multi-screen/cross-session handoff.
+- **Adaptive persistence:** return specs in chat by default. Naming a file path does not authorize a write. Write or update durable files (a feature UI spec doc or `DESIGN.md`) only when explicitly asked or for multi-screen/cross-session handoff.
 
 ## 3. Inspect before asking
 
@@ -30,10 +33,10 @@ Use the user's language. Match the depth to the size of the change.
 
 ## 4. Core standards (fixed order)
 
-1. **Business flow & domain objects first.** Lock user role, entry trigger, goal, preconditions, permissions, and exit outcome. Map domain objects, attributes, relationships, and actions (OOUX) and connect places, affordances, and transitions (Shape Up breadboarding) before choosing visual widgets. Load [requirements and business-flow guide](references/requirements-and-flows.md) in `Specify` and `Explore` modes.
-2. **Shown data, input fields, and all 5 UI states.** Rank content into *immediate*, *supporting*, and *on-demand* tiers with realistic min/typical/max data ranges (no `Lorem ipsum` or fake `123,456` figures). For every input field, specify control type, required/conditional rules, format/limits, default, validation timing, error copy/placement, and value preservation on failure. Cover all 5 UI states (**Ideal, Empty, Loading, Partial, Error**) plus state transitions, responsive breakpoints, and keyboard/contrast accessibility.
-3. **Visual & color consistency lock (no house style).** Lock the repository's existing semantic tokens, color roles, typography scale, spacing scale, icon set, and reusable components first, pointing to the authoritative repo token files or `DESIGN.md` rather than duplicating raw hex codes per screen. Only when no real visual identity exists, draft a 5-line **Product Direction** (`Product / Character / World / Moments / Signature`, adapted from `heydamir/unslop`, CC BY 4.0) without imposing fixed colors, fonts, or radii.
-4. **Explicit "Do Not Invent" boundaries & anti-slop guardrails.** Name untouched surfaces, forbidden fabrications (fake metrics/proof, extra widgets/cards/badges, unapproved colors/gradients/glows), and check both options and existing UI against [the UI anti-slop & audit catalog](references/anti-slop-audit.md).
+1. **Business flow, domain objects & design tensions first.** Lock user role, entry trigger, goal, preconditions, permissions, and exit outcome. Map domain objects, attributes, relationships, and actions (OOUX) and connect places, affordances, and transitions (Shape Up breadboarding) before choosing visual widgets. Distill 1–2 real design tensions and 2–3 concrete trade-off principles. Load [requirements and business-flow guide](references/requirements-and-flows.md) in `Specify` and `Explore` modes.
+2. **Information shape, shown data, input fields & all 5 UI states.** Choose a domain-native information shape and spend the originality budget on 1–2 signature choices (conventional controls elsewhere). Rank content into *immediate*, *supporting*, and *on-demand* tiers with realistic min/typical/max data ranges (no `Lorem ipsum` or fake `123,456` figures). For every input field, specify control type, required/conditional rules, format/limits, default, validation timing, error copy/placement, and value preservation on failure. Cover all 5 UI states (**Ideal, Empty, Loading, Partial, Error**) plus state transitions, responsive breakpoints, and keyboard/contrast accessibility.
+3. **Product-specific visual & token lock (no house style, no borrowed templates).** Lock the repository's existing semantic tokens, color roles, typography scale, spacing scale, icon set, and reusable components first, pointing to the authoritative repo token files or `DESIGN.md` rather than duplicating raw hex codes per screen. Only when no real visual identity exists, draft a 5-line **Product Direction** (`Product / Character / World / Moments / Signature`, adapted from `heydamir/unslop`, CC BY 4.0) without imposing fixed colors, fonts, or radii. Never clone a borrowed brand file.
+4. **Subtractive restraint & "Do Not Invent" boundaries.** *Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.* Name untouched surfaces, banned fabrications (fake metrics/proof, extra widgets/cards/badges, unapproved colors/gradients/glows), and avoid 3+ stacked template tells without product rationale.
 
 ## 5. Deliver the split-concern output
 
@@ -41,7 +44,7 @@ Summarize the two layers plus the handoff cue. Templates, sizing rules, and a wo
 
 - **Layer 1 — Feature/Screen UI Spec:** scenario & roles, breadboard flow & business rules, objects & shown-data priority with realistic dataset, input fields & validation table, 5 UI states & transitions, layout/option decision, explicit "Do Not Invent" exclusions, and acceptance criteria. Scale depth to change size (compact 5–8 bullets for small settled changes; full spec for forms, multi-step flows, or ambiguous work).
 - **Layer 2 — Visual & Token Consistency Lock:** reference existing repo token files / `DESIGN.md` plus screen-specific color-role/accent budget and component-reuse rules (or the 5-line Product Direction if greenfield).
-- **Downstream Handoff Cue:** a short, self-contained instruction block ready to pass to a companion UI skill or coding agent so it executes without loading `design-ui-first` or guessing requirements.
+- **Downstream Handoff Cue:** a short, self-contained instruction block ready to pass to a companion UI skill or coding agent so it executes without loading `design-ui-first` or guessing requirements; it ends by asking the implementer to run `ui-slop-audit` on the built screen.
 
 ## 6. Self-check before handoff
 
@@ -56,10 +59,14 @@ Summarize the two layers plus the handoff cue. Templates, sizing rules, and a wo
 - [Shape Up — Breadboarding (Ryan Singer)](https://basecamp.com/shapeup/1.3-chapter-04) — places, affordances, and functional connections before 2D layout.
 - [Object-Oriented UX (OOUX / ORCA)](https://ooux.com/) — objects, relationships, calls to action, and attributes before screen design.
 - [The UI Stack (Scott Hurff)](https://www.scotthurff.com/posts/why-your-user-interface-is-awkward-youre-ignoring-the-ui-stack/) — ideal, empty, error, partial, and loading states plus transitions.
-- [unslop by Damir Sokolovsky (@heydamir)](https://github.com/heydamir/unslop) (CC BY 4.0) — 5-line Product Direction (`Product / Character / World / Moments / Signature`) and visual/copy/motion AI-slop redline catalog.
+- [unslop by Damir Sokolovsky (@heydamir)](https://github.com/heydamir/unslop) (CC BY 4.0) — 5-line Product Direction (`Product / Character / World / Moments / Signature`) and the subtractive rule against unnecessary secondary labels.
 - [DESIGN.md (Google Labs)](https://github.com/google-labs-code/design.md) — persistent visual tokens paired with design rationale.
 - [Impeccable (Paul Bakaus)](https://github.com/pbakaus/impeccable) — `shape` discovery interview cadence and anti-slop review posture.
-- [NN/g — Design Systems 101](https://www.nngroup.com/articles/design-systems-101/) and [Principles of Visual Design](https://www.nngroup.com/articles/principles-visual-design/) — enforceable design-system standards, hierarchy, scale, and balance.
+- [NN/g — Design Systems 101](https://www.nngroup.com/articles/design-systems-101/), [Principles of Visual Design](https://www.nngroup.com/articles/principles-visual-design/), [Parallel & Iterative Design](https://www.nngroup.com/articles/parallel-and-iterative-design/), and [Consistency & Standards](https://www.nngroup.com/articles/consistency-and-standards/) — enforceable design-system standards, divergent option generation, and predictable controls.
+- [IDEO — Design Thinking](https://designthinking.ideo.com/) — framing the problem through tensions before solutioning.
+- [Karri Saarinen — Design for the AI Age](https://karrisaarinen.com/posts/design-for-the-ai-age/) — AI features belong inside the domain workbench, not a floating chat box.
+- [Rauno Freiberg — Interaction Design](https://rauno.me/craft/interaction-design) — invisible interaction details and behavioral craft.
 - [Figma — LLM Context Design](https://www.figma.com/resource-library/llm-context-design/) — structured token and component context for AI-consistent interfaces.
-- [IIBA — Interface Validation Checklist](https://www.iiba.org/contentassets/a6cb1a7722ee49b6a14132964129bebd/interface-validation-checklist.pdf) — input field formats, defaults, validation rules, error handling, and alternate flows.
+- [IIBA — Interface Validation Checklist](https://www.iiba.org/contentassets/a6cb1a7722ee49b6a14132964129bebd/interface_validation_checklist.pdf) — input field formats, defaults, validation rules, error handling, and alternate flows.
 - [Anthropic — Improving Frontend Design Through Skills](https://claude.com/resources/articles/improving-frontend-design-through-skills) and [OpenAI — Designing Delightful Frontends](https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4) — replacing generic AI defaults with real content and deliberate references.
+- [daily.dev — Slop Bench](https://daily.dev/blog/how-to-make-website-not-look-ai-generated/) — empirical distribution of AI-UI tells across 1,600 pages.

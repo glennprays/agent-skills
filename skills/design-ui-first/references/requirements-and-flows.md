@@ -127,20 +127,4 @@ role change   -> partial (read-only) with explanation and upgrade path if applic
 
 Also record: responsive breakpoints at which layout changes and what changes; keyboard reachability of every action; visible focus ring; 4.5:1 contrast for actionable text.
 
-## 8. Explore mode: references and layout comparison
-
-Run the `Specify` grounding above first so options are compared on real requirements and real data, never on placeholders.
-
-**Reference research**
-
-- Search by task and screen type ("webhook delivery log retry detail", "mobile genealogy person search"), starting with shipped products, product documentation with screenshots, and screen collections such as [Mobbin](https://mobbin.com/) and [Landbook](https://land-book.com/). When the product has no visual identity yet, look at an adjacent domain (a family archive index for a genealogy app, a shipping tracker for a delivery dashboard).
-- Inspect 2–4 references that solve different problems. For each, give a direct link when possible, describe what you observed, name one decision worth adapting, and say where it falls short for this product. Use user-supplied screenshots when available.
-- Report access limits plainly ("paywalled; only the thumbnail was visible") rather than inferring the rest.
-
-**Layout comparison**
-
-- Sketch 2 lightweight layout or interaction options with the **same realistic dataset**. Add a third only when it introduces a genuinely different structural tradeoff — not a restyling of option A.
-- Vary composition, focal point, or interaction model (split list–detail vs. timeline; table with expandable rows vs. master–detail drawer).
-- For each option specify: initial view, reading order, primary action placement, narrow-screen behavior, one distinctive choice and its consequence.
-- Present options side by side when the medium supports it; a Mermaid or ASCII breadboard is enough. Do not build the UI.
-- Recommend one direction with the reason tied to the brief's primary job, then **stop for user selection** unless implementation was explicitly delegated in the same turn.
+For Explore mode, design tensions, information shapes, parallel divergence, and UX craft checks, load [unique-ux-and-exploration.md](unique-ux-and-exploration.md).

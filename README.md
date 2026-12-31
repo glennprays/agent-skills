@@ -9,7 +9,8 @@ The Craft Raven carries a seed of reusable knowledge: agents bring capability; s
 
 | Skill | When to use it |
 |---|---|
-| [design-ui-first](skills/design-ui-first/SKILL.md) | Define UI requirements (business flows, shown data, input fields, states, and visual-token consistency), compare layouts, or audit existing UI for UX gaps and AI slop before handing off to design or coding skills. |
+| [design-ui-first](skills/design-ui-first/SKILL.md) | Define UI requirements (business flows, design tensions, shown data, input fields, UI states, and token consistency), explore divergent layouts, and shape distinctive UX before handing off to design or coding skills. |
+| [ui-slop-audit](skills/ui-slop-audit/SKILL.md) | Audit existing screens, code, live URLs, or screenshots across source, rendered UI, and UX critique channels for functional gaps, cognitive load, design-system drift, and AI UI slop without editing code. |
 | [agent-ready-repo](skills/agent-ready-repo/SKILL.md) | Set up or tidy a repo's agent system — memory, tasks, handoffs, decisions, stack playbooks, harness pointers — and reconcile recorded state against git. |
 | [second-opinion](skills/second-opinion/SKILL.md) | Get an independent review, track findings across sessions, and verify requested fixes against an identified baseline. |
 | [flight-director](skills/flight-director/SKILL.md) | Shape a direction, make explicit decisions, and guide work as evidence changes while the executor keeps its session. Reset an accumulated project from its prompt history. |
@@ -93,7 +94,7 @@ Restart or reopen the chosen agent in the consumer project, then try:
 
 > Use design-ui-first to specify the business flow, input fields, UI states, and color/token lock for our invoice autopay flow, then prepare a handoff for tactile-design.
 
-> Use design-ui-first to audit our checkout screen for missing UI states, undocumented assumptions, design-system drift, and AI slop without editing code.
+> Use ui-slop-audit to audit our checkout screen for missing UI states, cognitive-load issues, design-system drift, and AI UI slop without editing code.
 
 > Use second-opinion to investigate this from the evidence independently.
 

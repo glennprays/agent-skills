@@ -21,6 +21,7 @@ When in doubt, start compact and expand only the sections the user's answers or 
 - Preconditions: <permissions, data, account state required>.
 - Observable done state: <what changes on screen and in data; where the user lands next>.
 - Source: <brief | route guard | user decision | ASSUMPTION: …>.
+- Design tension & trade-off principles (Explore / ambiguous work): <1–2 tensions + 2–3 concrete principles>.
 
 **2. Business Flow & Rules**
 Breadboard:
@@ -61,6 +62,7 @@ Submit in flight: <disabled state, label, max wait>. Focus management: <order, f
 - Structure: <composition>. Reading order: <…>. Primary action: <placement>.
 - Narrow screens (<640 px): <what stacks, hides, or moves>. Breakpoints: <…>.
 - Keyboard & contrast: <focus order, visible ring, 4.5:1 text>.
+- Information shape & originality budget: <domain shape + 1–2 signature choices; conventional controls elsewhere>.
 
 **7. Explicit Boundaries ("Do Not Invent")**
 - Untouched surfaces: <nav, sibling screens, settings pages that must not change>.
@@ -98,6 +100,7 @@ Submit in flight: <disabled state, label, max wait>. Focus management: <order, f
 - Type scale: `--text-sm` body, `--text-base` dialog title, `--font-medium` emphasis; no weight above 600.
 - Spacing: 4 px base; 24 px dialog padding; 16 px between fields; 8 px label-to-input.
 - Radius: `--radius-md` for inputs and buttons; `--radius-lg` for the dialog. Match sibling dialogs.
+- Guardrail: never substitute a borrowed brand template (such as a Linear or Stripe clone) for these product-specific tokens.
 ```
 
 ### Variant B — Greenfield product direction (only when no real visual identity exists)
@@ -118,6 +121,7 @@ Adapted from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (@
 - Semantic success, warning, and danger colors distinct from the accent.
 - Density: <compact | comfortable>. Type intent: <humanist | grotesque | serif> without naming a specific font.
 - Leave colors, typefaces, radii, and motion to the executing design skill.
+- Guardrail: never substitute a borrowed brand template (such as a Linear or Stripe clone) for this Product Direction.
 ```
 
 ## Template 3 — Downstream Handoff Cues
@@ -127,13 +131,13 @@ Copy the relevant cue with the contract. The cue must make sense to a reader who
 **To a companion UI/UX craft skill** (`tactile-design`, `unslop`, `impeccable`):
 
 ```
-Apply your visual craft rules to the attached UI Contract. Layer 1 (Feature/Screen UI Spec) locks the flow, fields, validation, and all 5 UI states — do not add, remove, or reorder them. Layer 2 (Visual & Token Consistency Lock) defines the only colors, type, spacing, and components you may use — do not introduce new tokens, gradients, glows, badges, or claims. Improve hierarchy, rhythm, and polish within those bounds. If a requirement seems wrong, say so before changing it.
+Apply your visual craft rules to the attached UI Contract. Layer 1 (Feature/Screen UI Spec) locks the flow, fields, validation, and all 5 UI states — do not add, remove, or reorder them. Layer 2 (Visual & Token Consistency Lock) defines the only colors, type, spacing, and components you may use — do not introduce new tokens, gradients, glows, badges, or claims. Improve hierarchy, rhythm, and polish within those bounds. If a requirement seems wrong, say so before changing it. After implementation, run `ui-slop-audit` on the built screen/URL to verify states, tokens, rendered layout, and slop-free execution.
 ```
 
 **To a coding / implementation agent (no visual skill):**
 
 ```
-Implement the attached UI Contract exactly. Use only the components and tokens named in Layer 2 (`src/components/ui/*`, `src/styles/tokens.css`); do not add dependencies, colors, or new primitives without asking. Build every field in the Layer 1 table with its validation timing, error copy, and input persistence. Implement all 5 UI states and the listed transitions. Treat the "Do Not Invent" section as a hard boundary. Verify each Acceptance Criterion and report which you ran.
+Implement the attached UI Contract exactly. Use only the components and tokens named in Layer 2 (`src/components/ui/*`, `src/styles/tokens.css`); do not add dependencies, colors, or new primitives without asking. Build every field in the Layer 1 table with its validation timing, error copy, and input persistence. Implement all 5 UI states and the listed transitions. Treat the "Do Not Invent" section as a hard boundary. Verify each Acceptance Criterion and report which you ran. After implementation, run `ui-slop-audit` on the built screen/URL to verify states, tokens, rendered layout, and slop-free execution.
 ```
 
 ## Worked example — Invoice Autopay Setup (compact)
